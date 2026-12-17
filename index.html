@@ -6,7 +6,33 @@
   <title>Study Buddy</title>
 </head>
 <body>
-  <h1>Study Buddy</h1>
-  <p>My study companion is live!</p>
+  <header>
+    <h1>Study Buddy</h1>
+    <p>Focus timer, tasks, and streak tracker</p>
+  </header>
+
+  <main>
+    <section aria-labelledby="timer-heading">
+      <h2 id="timer-heading">Focus Timer</h2>
+      <p>25:00</p>
+      <button type="button">Start</button>
+    </section>
+
+    <section aria-labelledby="tasks-heading">
+      <h2 id="tasks-heading">Tasks</h2>
+      <input type="text" placeholder="Add a study task">
+      <button type="button">Add</button>
+      <ul>
+        <li>Task 1</li>
+        <li>Task 2</li>
+        <li>Task 3</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="streak-heading">
+      <h2 id="streak-heading">Streak &amp; Level</h2>
+      <p>Level 1 • 0 day streak</p>
+    </section>
+  </main>
 </body>
 </html>
