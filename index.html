@@ -4,36 +4,41 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Study Buddy</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
+  <header class="app-header">
     <h1>Study Buddy</h1>
     <p>Focus timer, tasks, and streak tracker</p>
   </header>
 
-  <main>
-    <section aria-labelledby="timer-heading">
+  <main class="app-main">
+    <section class="card" aria-labelledby="timer-heading">
       <h2 id="timer-heading">Focus Timer</h2>
-      <p>25:00</p>
-      <button type="button">Start</button>
-      <button type="button">Reset</button>
+      <p class="timer-readout">25:00</p>
+      <div class="timer-actions">
+        <button class="btn btn-primary" type="button">Start</button>
+        <button class="btn btn-secondary" type="button">Reset</button>
+      </div>
     </section>
 
-    <section aria-labelledby="tasks-heading">
+    <section class="card" aria-labelledby="tasks-heading">
       <h2 id="tasks-heading">Tasks</h2>
-      <label for="task-input">Add a new task:</label>
-      <input id="task-input" type="text" placeholder="Add a study task">
-      <button type="button">Add</button>
-      <ul>
+      <label class="task-label" for="task-input">Add a new task:</label>
+      <div class="task-row">
+        <input class="task-input" id="task-input" type="text" placeholder="Add a study task">
+        <button class="btn btn-primary" type="button">Add</button>
+      </div>
+      <ul class="task-list">
         <li>Task 1</li>
         <li>Task 2</li>
         <li>Task 3</li>
       </ul>
     </section>
 
-    <section aria-labelledby="streak-heading">
+    <section class="card" aria-labelledby="streak-heading">
       <h2 id="streak-heading">Streak &amp; Level</h2>
-      <p>Level 1 • 0 day streak</p>
+      <p class="streak-readout">Level 1 • 0 day streak</p>
     </section>
   </main>
 </body>
