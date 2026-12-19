@@ -1,160 +1,408 @@
-/* 1. Design tokens: single source of truth for theme values */
 :root {
-  --bg: #f4f6fb;
-  --surface: #ffffff;
-  --surface-subtle: #f8fafc;
-  --text: #1f2937;
-  --muted: #4b5563;
-  --border: #cbd5e1;
-  --accent: #2563eb;
-  --accent-hover: #1d4ed8;
-  --accent-soft: #0f766e;
-  --radius: 12px;
-  --radius-sm: 8px;
+  --bg: #f7f3f6;
+  --card: #fffdfd;
+  --ink: #473b46;
+  --muted: #756372;
+  --accent: #e5b8d0;
+  --accent-strong: #cf8fb3;
+  --border: #dfd0db;
 }
 
-/* 2. Reset: predictable sizing across all elements */
-*,
-*::before,
-*::after {
+* {
   box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
 }
 
 body {
   margin: 0;
-  padding: 2rem 1rem;
-  font-family: system-ui, -apple-system, sans-serif;
-  line-height: 1.5;
-  color: var(--text);
-  background-color: var(--bg);
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
 }
 
-/* 3. Layout: centered single column with consistent vertical rhythm */
-.app-header {
-  max-width: 480px;
-  margin: 0 auto 1.5rem;
+/* Intro Gate */
+.intro-screen {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.intro-card {
+  width: min(94vw, 440px);
+  background: var(--card);
+  border: 2px solid var(--border);
+  border-radius: 24px;
+  padding: 24px;
   text-align: center;
+  box-shadow: 0 12px 32px rgba(71, 59, 70, 0.08);
 }
 
-.app-header h1 {
-  margin: 0 0 0.25rem;
-  font-size: 1.75rem;
+.musa-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  font-size: 0.8rem;
+  font-weight: 700;
 }
 
-.app-header p {
+.musa-avatar {
+  font-size: 3rem;
+  margin: 12px 0;
+}
+
+.chat-log {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 16px;
+  text-align: left;
+}
+
+.chat-bubble {
+  padding: 10px 14px;
+  border-radius: 16px;
+  border: 1.5px solid var(--border);
+  font-size: 0.95rem;
+  line-height: 1.35;
+}
+
+.musa-bubble {
+  background: #fdf6fa;
+}
+
+.user-bubble {
+  background: #f1f4f8;
+  align-self: flex-end;
+}
+
+.chat-form {
+  display: flex;
+  gap: 8px;
+}
+
+.chat-input {
+  flex: 1;
+  padding: 10px 12px;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  font-size: 0.95rem;
+}
+
+.intro-actions {
+  margin-top: 14px;
+}
+
+/* App Shell */
+.app-header {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 18px 18px 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-pill {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  font-weight: 700;
+}
+
+.streak-readout {
   margin: 0;
+  font-weight: 600;
   color: var(--muted);
 }
 
 .app-main {
-  max-width: 480px;
+  max-width: 960px;
   margin: 0 auto;
+  padding: 12px 18px 32px;
   display: grid;
-  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 18px;
+  align-items: start;
 }
 
-/* 4. Cards */
 .card {
-  background: var(--surface);
-  border: 1px solid #e2e8f0;
-  border-radius: var(--radius);
-  padding: 1.25rem 1.5rem;
-  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+  background: var(--card);
+  border: 2px solid var(--border);
+  border-radius: 24px;
+  padding: 22px;
+  box-shadow: 0 10px 30px rgba(71, 59, 70, 0.06);
 }
 
-.card h2 {
-  margin: 0 0 0.75rem;
-  font-size: 1.15rem;
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
 }
 
-/* 5. Timer */
-.timer-readout {
-  margin: 0 0 0.9rem;
-  font-size: 2.5rem;
+.card-top h2,
+#tasks-heading {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.block-readout {
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border);
+  background: var(--bg);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.buddy-stage {
+  border: 1.5px solid var(--ink);
+  border-radius: 18px;
+  padding: 14px;
+  background: #fdf9fb;
+  transform: none;
+}
+
+.buddy-stage[data-roam="false"] {
+  transform: none;
+}
+
+.buddy-banner {
+  margin: 0 0 10px;
+  text-align: center;
   font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.04em;
+}
+
+.room-scene {
+  position: relative;
+  height: 220px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1.5px solid var(--border);
+  background: #fff;
+}
+
+.room-bell {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  font-size: 1.25rem;
+  z-index: 3;
+}
+
+.mouse-buddy,
+.mouse-gif,
+.mouse-crochet-gif {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mouse-crochet-overlay {
+  display: none;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+}
+
+.buddy-stage[data-state="break"] .mouse-gif,
+.buddy-stage[data-state="break"] .mouse-css-fallback {
+  display: none !important;
+}
+
+.buddy-stage[data-state="break"] .mouse-crochet-overlay {
+  display: flex;
+}
+
+.mouse-css-fallback,
+.crochet-fallback {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 100%;
+}
+
+.hydration-card {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: #eef8ff;
+  border: 1.5px solid #bfe3fa;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hydration-text {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.timer-readout {
+  margin: 16px 0 4px;
+  text-align: center;
+  font-size: 3rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.phase-label {
+  margin: 0 0 14px;
+  text-align: center;
+  color: var(--muted);
+  font-weight: 600;
 }
 
 .timer-actions {
   display: flex;
-  gap: 0.5rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
 }
 
-/* 6. Buttons & keyboard focus */
 .btn {
-  border: 1px solid transparent;
-  border-radius: var(--radius-sm);
-  padding: 0.55rem 1rem;
-  font: 600 0.95rem/1.2 inherit;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  padding: 8px 14px;
+  background: #fff;
+  color: var(--ink);
+  font-weight: 600;
   cursor: pointer;
 }
 
 .btn-primary {
   background: var(--accent);
-  color: #ffffff;
 }
 
-.btn-primary:hover {
-  background: var(--accent-hover);
+.btn-accent {
+  background: #f5d8e8;
 }
 
 .btn-secondary {
-  background: #e5e7eb;
-  color: var(--text);
+  background: var(--bg);
 }
 
-.btn-secondary:hover {
-  background: #d1d5db;
+.btn-sm {
+  padding: 5px 11px;
+  font-size: 0.85rem;
 }
 
-:is(button, input):focus-visible {
-  outline: 3px solid color-mix(in srgb, var(--accent) 45%, transparent);
-  outline-offset: 2px;
+.vol-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border);
+  background: var(--bg);
+  font-size: 0.85rem;
+  font-weight: 600;
 }
 
-/* 7. Task form & list */
+.timer-settings {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.timer-settings label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.timer-settings input {
+  padding: 7px 8px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  text-align: center;
+  font-weight: 600;
+}
+
+.preset-btn {
+  grid-column: span 1;
+}
+
 .task-label {
   display: block;
-  margin-bottom: 0.35rem;
+  margin: 12px 0 6px;
   font-size: 0.9rem;
-  color: var(--muted);
+  font-weight: 600;
 }
 
 .task-row {
   display: flex;
-  gap: 0.5rem;
+  gap: 8px;
 }
 
 .task-input {
   flex: 1;
-  min-width: 0;
-  padding: 0.55rem 0.7rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  font: inherit;
-  background: var(--surface);
-  color: var(--text);
+  padding: 9px 12px;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
 }
 
 .task-list {
   list-style: none;
-  margin: 0.9rem 0 0;
   padding: 0;
-  display: grid;
-  gap: 0.45rem;
+  margin: 14px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
 .task-list li {
-  padding: 0.55rem 0.75rem;
-  border: 1px solid #e2e8f0;
-  border-radius: var(--radius-sm);
-  background: var(--surface-subtle);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: var(--bg);
 }
 
-/* 8. Streak */
-.streak-readout {
-  margin: 0;
-  font-weight: 600;
-  color: var(--accent-soft);
+.task-list li.completed span {
+  text-decoration: line-through;
+  opacity: 0.65;
+}
+
+/* Fullscreen Mode */
+.app-main .card:fullscreen,
+.app-main .card.is-fullscreen {
+  width: min(96vw, 720px);
+  max-width: 720px;
+  margin: auto;
+  padding: 28px;
+}
+
+.app-main .card:fullscreen .room-scene,
+.app-main .card.is-fullscreen .room-scene {
+  height: min(50vh, 420px);
+}
+
+.app-main .card:fullscreen .buddy-status,
+.app-main .card.is-fullscreen .buddy-status {
+  display: none;
 }

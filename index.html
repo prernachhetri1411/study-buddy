@@ -1,45 +1,165 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Study Buddy</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Study Buddy — With Musa</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <header class="app-header">
-    <h1>Study Buddy</h1>
-    <p>Focus timer, tasks, and streak tracker</p>
-  </header>
+  <!-- Musa Welcome Gate (Chat Box + Send) -->
+  <section id="musa-intro" class="intro-screen" aria-label="Welcome from Musa">
+    <div class="intro-card">
+      <div class="musa-badge">Study Buddy</div>
+      <div class="musa-avatar" aria-hidden="true">🐭</div>
 
-  <main class="app-main">
-    <section class="card" aria-labelledby="timer-heading">
-      <h2 id="timer-heading">Focus Timer</h2>
-      <p class="timer-readout">25:00</p>
-      <div class="timer-actions">
-        <button class="btn btn-primary" type="button">Start</button>
-        <button class="btn btn-secondary" type="button">Reset</button>
+      <div class="chat-log" aria-live="polite">
+        <div class="chat-bubble musa-bubble">
+          Hello, I'm Musa the mouse—you can call me Musa.
+        </div>
+        <div id="user-reply-bubble" class="chat-bubble user-bubble" hidden></div>
+        <div id="musa-followup-bubble" class="chat-bubble musa-bubble" hidden>
+          I know you're here to grind. Whenever you're ready, press Start.
+        </div>
       </div>
-    </section>
 
-    <section class="card" aria-labelledby="tasks-heading">
-      <h2 id="tasks-heading">Tasks</h2>
-      <label class="task-label" for="task-input">Add a new task:</label>
-      <div class="task-row">
-        <input class="task-input" id="task-input" type="text" placeholder="Add a study task">
-        <button class="btn btn-primary" type="button">Add</button>
+      <form id="musa-chat-form" class="chat-form">
+        <input
+          id="musa-chat-input"
+          type="text"
+          class="chat-input"
+          value="Hello Musa"
+          placeholder="Type a message to Musa..."
+          autocomplete="off"
+        />
+        <button type="submit" id="musa-send-btn" class="btn btn-accent">Send</button>
+      </form>
+
+      <div class="intro-actions">
+        <button type="button" id="intro-start-btn" class="btn btn-primary" hidden>Start</button>
       </div>
-      <ul class="task-list">
-        <li>Task 1</li>
-        <li>Task 2</li>
-        <li>Task 3</li>
-      </ul>
-    </section>
+    </div>
+  </section>
 
-    <section class="card" aria-labelledby="streak-heading">
-      <h2 id="streak-heading">Streak &amp; Level</h2>
-      <p class="streak-readout">Level 1 • 0 day streak</p>
-    </section>
-  </main>
+  <!-- Main Study Buddy App -->
+  <div id="pomodoro-app" hidden>
+    <header class="app-header">
+      <div class="brand-wrap">
+        <div class="brand-pill">Study Buddy</div>
+        <button type="button" id="meet-musa-btn" class="btn btn-secondary btn-sm">Meet Musa</button>
+      </div>
+      <p class="streak-readout">0-day streak</p>
+    </header>
+
+    <main class="app-main">
+      <!-- Focus Timer Card -->
+      <section class="card" aria-labelledby="timer-heading">
+        <div class="card-top">
+          <h2 id="timer-heading">Focus Timer</h2>
+          <span class="block-readout">Block left: 180:00</span>
+        </div>
+
+        <div class="buddy-stage" data-state="idle" data-roam="false" aria-label="Musa's study room">
+          <p class="buddy-banner" role="status" aria-live="polite">You've got this!</p>
+
+          <div class="buddy-desk room-scene">
+            <div class="room-bell" aria-hidden="true">🔔</div>
+
+            <div class="mouse-buddy">
+              <img
+                class="mouse-gif"
+                src="assets/mouse-typing.gif"
+                alt="Musa typing on a keyboard"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <div class="mouse-css-fallback" aria-hidden="true">
+                <div class="mouse-ear left"></div>
+                <div class="mouse-ear right"></div>
+                <div class="mouse-head"><span class="mouse-face">◔‿◔</span></div>
+                <div class="mouse-paw left"></div>
+                <div class="mouse-paw right"></div>
+                <div class="mini-keyboard">
+                  <span class="key"></span><span class="key"></span><span class="key"></span>
+                  <span class="key"></span><span class="key"></span><span class="key"></span>
+                </div>
+              </div>
+
+              <div class="mouse-crochet-overlay" aria-hidden="true">
+                <img
+                  class="mouse-crochet-gif"
+                  src="assets/mouse-crochet.gif"
+                  alt="Musa crocheting on break"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                />
+                <div class="crochet-fallback">
+                  <span class="crochet-face">◡‿◡</span>
+                  <span class="crochet-hook">🪝</span>
+                  <span class="crochet-yarn">🧶</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hydration Reminder (shown during breaks) -->
+          <div id="hydration-reminder" class="hydration-card" hidden>
+            <svg class="water-glass-svg" viewBox="0 0 64 76" width="44" height="52" aria-hidden="true">
+              <path d="M12 12 L52 12 L46 66 Q45.5 70 41 70 L23 70 Q18.5 70 18 66 Z" fill="#e6f6ff" stroke="#4a352f" stroke-width="3" stroke-linejoin="round" />
+              <path d="M15.5 34 L48.5 34 L45.5 65 Q45 68 41 68 L23 68 Q19 68 18.5 65 Z" fill="#7cc6fe" />
+              <line x1="22" y1="22" x2="20" y2="58" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.8" />
+            </svg>
+            <p class="hydration-text">Hydration reminder: drink a glass of water.</p>
+          </div>
+
+          <p class="buddy-status" hidden></p>
+        </div>
+
+        <p class="timer-readout">25:00</p>
+        <p class="phase-label" aria-live="polite">Focus session</p>
+
+        <div class="timer-actions">
+          <button type="button" class="btn btn-primary start-btn">Start</button>
+          <button type="button" class="btn btn-secondary reset-btn">Reset</button>
+          <button type="button" class="btn btn-accent session-btn">Session</button>
+          <button type="button" class="btn btn-secondary sound-toggle" aria-pressed="true">Sound: On</button>
+          <button type="button" class="btn btn-secondary fullscreen-btn" aria-pressed="false">Fullscreen</button>
+          <label class="vol-control">
+            Vol
+            <input id="sound-volume" type="range" min="0" max="100" value="85" />
+          </label>
+        </div>
+
+        <div class="timer-settings" aria-label="Custom block and session settings">
+          <label>
+            Block (min)
+            <input id="block-minutes" type="number" min="5" max="720" value="180" />
+          </label>
+          <label>
+            Session (min)
+            <input id="session-minutes" type="number" min="1" max="180" value="25" />
+          </label>
+          <label>
+            Break (min)
+            <input id="break-minutes" type="number" min="1" max="60" value="5" />
+          </label>
+          <button type="button" class="btn btn-secondary preset-btn" data-block="180" data-session="25" data-break="5">3h / 25m</button>
+          <button type="button" class="btn btn-secondary preset-btn" data-block="120" data-session="50" data-break="10">2h / 50m</button>
+        </div>
+      </section>
+
+      <!-- Tasks Card -->
+      <section class="card" aria-labelledby="tasks-heading">
+        <h2 id="tasks-heading">Today's Study Tasks</h2>
+        <label class="task-label" for="task-input">Add a task</label>
+        <div class="task-row">
+          <input id="task-input" class="task-input" type="text" placeholder="e.g. Solve 2 array problems" />
+          <button type="button" class="btn btn-primary add-task-btn">Add</button>
+        </div>
+        <ul class="task-list"></ul>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js" defer></script>
 </body>
 </html>
+
